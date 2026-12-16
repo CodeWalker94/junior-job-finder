@@ -1,0 +1,32 @@
+# Private working notes: never committed.
+/CLAUDE.md
+/AGENTS.md
+/HANDOFF.md
+/docs/STORY.md
+/docs/METHOD.md
+/docs/WIREFRAME.md
+/docs/FINDINGS.md
+/docs/private/
+/reference/prototype/
+/.claude/
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets: keep .env.example, never the real one
+.env
+.env.*
+!.env.example
+
+# Vercel, logs, OS noise
+.vercel/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
