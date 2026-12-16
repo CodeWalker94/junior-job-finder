@@ -1,0 +1,54 @@
+/* Page structure: app shell, menu, toolbar, and the list/detail split. */
+@layer components {
+  /* Phone: content above a bottom bar. rail and up: menu on the left. Put the nav first in the markup. */
+  .app-shell {
+    @apply flex min-h-screen flex-col rail:grid rail:grid-cols-[var(--nav-width)_minmax(0,1fr)];
+  }
+  .app-nav {
+    @apply sticky bottom-0 z-10 order-last flex justify-around border-t border-line bg-panel rail:top-0 rail:bottom-auto rail:order-none rail:h-screen rail:flex-col rail:justify-start rail:gap-1 rail:border-t-0 rail:border-r rail:p-3;
+  }
+  /* The current page carries aria-current="page". */
+  .nav-link {
+    @apply flex min-h-11 flex-1 items-center justify-center rounded-md px-3 text-ink-muted hover:bg-selected rail:flex-none rail:justify-start aria-[current=page]:bg-selected aria-[current=page]:font-medium aria-[current=page]:text-ink;
+  }
+  .app-main {
+    @apply min-w-0 p-4;
+  }
+
+  /* Search field and filter chips above the results. */
+  .toolbar {
+    @apply mb-4 flex flex-col gap-3;
+  }
+  .toolbar-row {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  /* Master/detail. Phone shows one pane: data-open="true" means an entry is open, so show the detail. */
+  .split {
+    @apply grid grid-cols-1 gap-4 split:grid-cols-[minmax(0,var(--list-width))_minmax(0,1fr)] split:items-start;
+  }
+  .pane {
+    @apply min-w-0 rounded-md border border-line bg-panel;
+  }
+  .split > .pane {
+    @apply split:sticky split:top-4 split:max-h-[calc(100svh-2rem)] split:overflow-y-auto;
+  }
+  .detail-pane {
+    @apply hidden split:block;
+  }
+  .split[data-open="true"] > .detail-pane {
+    @apply block;
+  }
+  .split[data-open="true"] > .list-pane {
+    @apply hidden split:block;
+  }
+  .page-title {
+    @apply text-2xl font-bold text-ink;
+  }
+  .pane-head {
+    @apply sticky top-0 flex items-start justify-between gap-3 border-b border-line bg-panel p-4;
+  }
+  .pane-body {
+    @apply p-4;
+  }
+}

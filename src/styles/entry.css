@@ -1,0 +1,62 @@
+/* A result (job or company): the row in the list and everything in the detail pane. */
+@layer components {
+  /* List row. The open one carries aria-current="true". Works on a <Link> too. */
+  .card {
+    @apply relative block border-b border-l-4 border-line border-l-transparent p-4 hover:bg-selected aria-[current=true]:border-l-primary aria-[current=true]:bg-selected;
+  }
+  .card-title {
+    @apply text-lg leading-snug font-bold text-ink;
+  }
+  .card-company {
+    @apply font-semibold text-primary;
+  }
+  .card-actions {
+    @apply absolute top-2 right-2 flex gap-1;
+  }
+  .detail-title {
+    @apply text-3xl leading-tight font-bold text-ink;
+  }
+  /* A term we matched from the profile: bold violet. The exact proof sentence uses <mark> (amber). */
+  .keyword {
+    @apply font-bold text-primary;
+  }
+  .meta {
+    @apply text-sm text-ink-muted;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-sm bg-selected px-2 text-xs font-medium text-ink;
+  }
+
+  /* Pass / fail / unknown. data-result takes the Result type, and the markup adds ✓ ✗ ? plus words. */
+  .status {
+    @apply inline-flex items-center gap-1 text-sm font-medium;
+  }
+  .status[data-result="pass"] {
+    @apply text-pass;
+  }
+  .status[data-result="fail"] {
+    @apply text-fail;
+  }
+  .status[data-result="unknown"] {
+    @apply text-unknown;
+  }
+
+  /* "Why it ranked here": a list of rows, each a reason and its weight. */
+  .why-list {
+    @apply divide-y divide-line;
+  }
+  .why-item {
+    @apply flex justify-between gap-3 py-2 text-sm;
+  }
+
+  /* Posting text and the quoted proof from a company page. */
+  .posting {
+    @apply max-w-prose leading-relaxed text-ink;
+  }
+  .posting > * + * {
+    @apply mt-3;
+  }
+  .quote {
+    @apply border-l-4 border-line pl-3 text-ink-muted;
+  }
+}

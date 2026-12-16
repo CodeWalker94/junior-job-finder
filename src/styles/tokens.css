@@ -1,0 +1,42 @@
+/* Layer 1, primitives: the only place raw colors live. Contrast measured 2026-12-15. */
+:root {
+  --white: oklch(1 0 0);
+  --silver-200: oklch(0.915 0.018 265);
+  --silver-300: oklch(0.86 0.022 265);
+  --ink-900: oklch(0.24 0.035 270);
+  --ink-600: oklch(0.46 0.04 270);
+  --violet-100: oklch(0.945 0.022 285);
+  --violet-600: oklch(0.5 0.2 285);
+  --amber-200: oklch(0.9 0.1 90);
+  --green: oklch(0.45 0.12 150);
+  --red: oklch(0.5 0.19 25);
+  --brown: oklch(0.48 0.1 70);
+
+  --page-from: var(--white);
+  --page-to: var(--silver-200);
+
+  --nav-width: 12rem;
+  --list-width: 24rem;
+}
+
+/* Layer 2, roles: styles and components only use these (bg-panel, text-ink, bg-primary, ...). */
+@theme inline {
+  --color-panel: var(--white);
+  --color-line: var(--silver-300);
+  --color-ink: var(--ink-900);
+  --color-ink-muted: var(--ink-600);
+  --color-selected: var(--violet-100);
+  --color-primary: var(--violet-600);
+  --color-on-primary: var(--white);
+  --color-mark: var(--amber-200);
+  --color-pass: var(--green);
+  --color-fail: var(--red);
+  --color-unknown: var(--brown);
+}
+
+/* Breakpoints, provisional: drag the window and tune.
+   split = list beside detail. rail = bottom bar becomes a left menu. */
+@theme {
+  --breakpoint-split: 48rem;
+  --breakpoint-rail: 64rem;
+}

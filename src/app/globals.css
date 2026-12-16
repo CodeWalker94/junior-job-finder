@@ -1,2 +1,9 @@
 @import "tailwindcss";
 
+/* Styles live in src/styles/, one file per area. If a utility string appears twice, name it there. */
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/layout.css";
+@import "../styles/controls.css";
+@import "../styles/entry.css";
+@import "../styles/feedback.css";

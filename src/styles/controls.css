@@ -1,0 +1,41 @@
+/* Things you press or type in. Tap targets are at least 44px (min-h-11). */
+@layer components {
+  /* Button = .btn plus one of .btn-primary or .btn-quiet. Icon only: add .btn-icon. */
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-transparent px-4 font-medium motion-safe:transition-colors;
+  }
+  .btn-primary {
+    @apply bg-primary text-on-primary hover:bg-primary/90;
+  }
+  .btn-quiet {
+    @apply border-line bg-panel text-ink hover:bg-selected;
+  }
+  .btn-icon {
+    @apply w-11 px-0;
+  }
+
+  /* Filter pill. Pressed state: aria-pressed="true". */
+  .chip {
+    @apply inline-flex min-h-11 items-center gap-1 rounded-full border border-line bg-panel px-3 text-sm text-ink hover:bg-selected aria-pressed:border-primary aria-pressed:bg-selected;
+  }
+
+  .field {
+    @apply min-h-11 w-full rounded-md border border-line bg-panel px-3 text-ink placeholder:text-ink-muted;
+  }
+
+  /* Prefer/Require and Lower/Hide: a .toggle holding two .toggle-option buttons. */
+  .toggle {
+    @apply inline-flex overflow-hidden rounded-md border border-line;
+  }
+  .toggle-option {
+    @apply min-h-11 px-3 text-sm text-ink-muted aria-pressed:bg-primary aria-pressed:text-on-primary;
+  }
+
+  /* Popover list under a button (sort, card menu). Parent needs position: relative. */
+  .menu {
+    @apply absolute z-20 mt-1 min-w-48 rounded-md border border-line bg-panel p-1 shadow-md;
+  }
+  .menu-item {
+    @apply flex min-h-11 w-full items-center rounded-sm px-3 text-left hover:bg-selected;
+  }
+}

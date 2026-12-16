@@ -1,0 +1,41 @@
+/* Messages and states: banner, toast, dialog, loading, empty, source health. */
+@layer components {
+  /* Inline notice. Warning tone: data-tone="warn". */
+  .banner {
+    @apply flex items-center justify-between gap-3 rounded-md border border-line bg-selected p-3 text-sm;
+  }
+  .banner[data-tone="warn"] {
+    @apply border-unknown;
+  }
+
+  /* Sits above the phone bottom bar, and at the corner once the menu is a rail. */
+  .toast {
+    @apply fixed bottom-20 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-md bg-ink px-4 py-3 text-sm text-panel rail:bottom-4;
+  }
+
+  /* Style a native <dialog>: showModal() gives focus trapping and Escape for free. */
+  .dialog {
+    @apply m-auto w-full max-w-lg rounded-md border border-line bg-panel p-0 text-ink;
+  }
+  .dialog::backdrop {
+    background: color-mix(in oklab, var(--ink-900) 40%, transparent);
+  }
+
+  .skeleton {
+    @apply rounded-sm bg-line motion-safe:animate-pulse;
+  }
+  .empty-state {
+    @apply flex flex-col items-center gap-3 p-8 text-center text-ink-muted;
+  }
+
+  /* Source health dot. data-result is pass, fail or unknown. */
+  .dot {
+    @apply inline-block size-2.5 rounded-full bg-unknown;
+  }
+  .dot[data-result="pass"] {
+    @apply bg-pass;
+  }
+  .dot[data-result="fail"] {
+    @apply bg-fail;
+  }
+}
