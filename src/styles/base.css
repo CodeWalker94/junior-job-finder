@@ -5,6 +5,13 @@
     background: linear-gradient(135deg, var(--page-from), var(--page-to));
   }
 
+  /* Tailwind resets buttons to the arrow cursor. Anything clickable gets the hand. */
+  a[href],
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
   }
