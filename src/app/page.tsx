@@ -1,9 +1,8 @@
 import { DetailPane } from "@/components/DetailPane";
 import { EntryCard } from "@/components/EntryCard";
-import type { Entry } from "@/types/types";
-import { fixtureCompany, fixtureJob } from "../../data/fixtures/entries";
+import { fixtureEntries } from "../../data/fixtures/entries";
 
-const entries: Entry[] = [fixtureJob, fixtureCompany];
+const entries = fixtureEntries;
 
 // The open entry comes from ?entry=, so this route waits for the request. Move it into <Suspense> once the page has a static shell worth keeping.
 export const instant = false;
@@ -25,7 +24,7 @@ const Home = async ({ searchParams }: PageProps<"/">) => {
             <EntryCard key={entry.id} entry={entry} isOpen={entry.id === openId} />
           ))}
         </section>
-        <section className="pane detail-pane">
+        <section id="detail" className="pane detail-pane">
           <DetailPane entry={openEntry} openId={openId} />
         </section>
       </div>
