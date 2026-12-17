@@ -57,8 +57,8 @@ export const DetailPane = ({ entry, openId }: DetailPaneProps) => {
   }
   return (
     <div className="pane-body">
-      <Link className="meta split:hidden" href="/">
-        Back to results
+      <Link className="btn btn-quiet mb-4 split:hidden" href="/">
+        <span aria-hidden="true">✕</span> Close
       </Link>
       <h2 className="detail-title">{entry.kind === "job" ? entry.title : entry.name}</h2>
       <EntryBody entry={entry} />
