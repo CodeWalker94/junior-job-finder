@@ -41,6 +41,14 @@
     @apply text-unknown;
   }
 
+  /* Facts the app read from a job (US gate, years): label column, then value. */
+  .facts {
+    @apply mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm;
+  }
+  .facts dt {
+    @apply font-semibold text-ink-muted;
+  }
+
   /* "Why it ranked here": a list of rows, each a reason and its weight. */
   .why-list {
     @apply divide-y divide-line;

@@ -1,18 +1,21 @@
 import Link from "next/link";
 import { Highlight } from "@/components/Highlight";
+import { JobFacts } from "@/components/JobFacts";
 import type { Entry } from "@/types/types";
 
 type EntryBodyProps = {
   entry: Entry;
+  homeState?: string;
 };
 
-const EntryBody = ({ entry }: EntryBodyProps) => {
+const EntryBody = ({ entry, homeState }: EntryBodyProps) => {
   switch (entry.kind) {
     case "job":
       return (
         <>
           <p className="card-company">{entry.company}</p>
           <p className="meta">{entry.locationText}</p>
+          <JobFacts job={entry} homeState={homeState} />
           <div className="posting mt-4">
             <p>{entry.description ? <Highlight text={entry.description} /> : "No description in this posting."}</p>
           </div>
@@ -37,9 +40,10 @@ const EntryBody = ({ entry }: EntryBodyProps) => {
 type DetailPaneProps = {
   entry?: Entry;
   openId?: string;
+  homeState?: string;
 };
 
-export const DetailPane = ({ entry, openId }: DetailPaneProps) => {
+export const DetailPane = ({ entry, openId, homeState }: DetailPaneProps) => {
   if (!openId) {
     return (
       <div className="pane-body">
@@ -61,7 +65,7 @@ export const DetailPane = ({ entry, openId }: DetailPaneProps) => {
         <span aria-hidden="true">✕</span> Close
       </Link>
       <h2 className="detail-title">{entry.kind === "job" ? entry.title : entry.name}</h2>
-      <EntryBody entry={entry} />
+      <EntryBody entry={entry} homeState={homeState} />
     </div>
   );
 };

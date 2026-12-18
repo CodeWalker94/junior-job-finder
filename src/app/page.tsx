@@ -3,6 +3,8 @@ import { EntryCard } from "@/components/EntryCard";
 import { fixtureEntries } from "../../data/fixtures/entries";
 
 const entries = fixtureEntries;
+// Default home state until the Profile page saves one.
+const homeState = "FL";
 
 // The open entry comes from ?entry=, so this route waits for the request. Move it into <Suspense> once the page has a static shell worth keeping.
 export const instant = false;
@@ -25,7 +27,7 @@ const Home = async ({ searchParams }: PageProps<"/">) => {
           ))}
         </section>
         <section id="detail" className="pane detail-pane">
-          <DetailPane entry={openEntry} openId={openId} />
+          <DetailPane entry={openEntry} openId={openId} homeState={homeState} />
         </section>
       </div>
     </div>
