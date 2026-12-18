@@ -71,3 +71,10 @@ export const parseYears = (text: string): YearsRange => {
     yearsMax: rangeEnds.length > 0 ? Math.max(...rangeEnds) : undefined,
   };
 };
+
+// "2-4 years", "5+ years" or "Not stated". === undefined, not !yearsMin: 0 is a real answer.
+export const formatYears = ({ yearsMin, yearsMax }: YearsRange): string => {
+  if (yearsMin === undefined) return "Not stated";
+  if (yearsMax === undefined) return `${yearsMin}+ years`;
+  return `${yearsMin}-${yearsMax} years`;
+};

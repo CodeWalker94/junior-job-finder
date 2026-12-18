@@ -1,18 +1,11 @@
 import { usGate } from "@/lib/matching/usGate";
-import { parseYears, type YearsRange } from "@/lib/matching/years";
+import { formatYears, parseYears } from "@/lib/matching/years";
 import type { Job, Result } from "@/types/types";
 
 const statusLabels: Record<Result, { icon: string; word: string }> = {
   pass: { icon: "✓", word: "Open to you" },
   fail: { icon: "✗", word: "Not open to you" },
   unknown: { icon: "?", word: "Unclear" },
-};
-
-// "2-4 years", "5+ years" or "Not stated".
-const formatYears = ({ yearsMin, yearsMax }: YearsRange): string => {
-  if (yearsMin === undefined) return "Not stated";
-  if (yearsMax === undefined) return `${yearsMin}+ years`;
-  return `${yearsMin}-${yearsMax} years`;
 };
 
 type JobFactsProps = {
