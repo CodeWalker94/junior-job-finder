@@ -1,5 +1,7 @@
 import { DetailPane } from "@/components/DetailPane";
 import { EntryCard } from "@/components/EntryCard";
+import { buildCriteria } from "@/lib/matching/criteria";
+import { rankEntries } from "@/lib/matching/score";
 import { fixtureEntries } from "../../data/fixtures/entries";
 
 const entries = fixtureEntries;
@@ -12,7 +14,11 @@ export const instant = false;
 const Home = async ({ searchParams }: PageProps<"/">) => {
   const { entry: entryParam } = await searchParams;
   const openId = typeof entryParam === "string" ? entryParam : undefined;
-  const openEntry = entries.find((entry) => entry.id === openId);
+
+  // Scored on every request and never stored, so changing a weight re-ranks the whole list.
+  const rankedEntries = rankEntries(entries, buildCriteria(homeState));
+  const shownEntries = rankedEntries.filter((scored) => scored.gatedOutBy === undefined);
+  const openScored = shownEntries.find((scored) => scored.entry.id === openId);
 
   return (
     <div className="app-main">
@@ -20,14 +26,19 @@ const Home = async ({ searchParams }: PageProps<"/">) => {
         <section className="pane list-pane">
           <header className="pane-head">
             <h1 className="page-title">Jobs</h1>
-            <p className="meta">{entries.length} results</p>
+            <p className="meta">{shownEntries.length} results, best fit first</p>
           </header>
-          {entries.map((entry) => (
-            <EntryCard key={entry.id} entry={entry} isOpen={entry.id === openId} />
+          {shownEntries.map((scored) => (
+            <EntryCard
+              key={scored.entry.id}
+              entry={scored.entry}
+              score={scored.score}
+              isOpen={scored.entry.id === openId}
+            />
           ))}
         </section>
         <section id="detail" className="pane detail-pane">
-          <DetailPane entry={openEntry} openId={openId} homeState={homeState} />
+          <DetailPane entry={openScored?.entry} reasons={openScored?.reasons} openId={openId} homeState={homeState} />
         </section>
       </div>
     </div>

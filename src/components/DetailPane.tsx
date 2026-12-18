@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { Highlight } from "@/components/Highlight";
 import { JobFacts } from "@/components/JobFacts";
+import { WhyList } from "@/components/WhyList";
+import type { Reason } from "@/lib/matching/score";
 import type { Entry } from "@/types/types";
 
 type EntryBodyProps = {
   entry: Entry;
+  reasons: Reason[];
   homeState?: string;
 };
 
-const EntryBody = ({ entry, homeState }: EntryBodyProps) => {
+const EntryBody = ({ entry, reasons, homeState }: EntryBodyProps) => {
   switch (entry.kind) {
     case "job":
       return (
@@ -16,6 +19,7 @@ const EntryBody = ({ entry, homeState }: EntryBodyProps) => {
           <p className="card-company">{entry.company}</p>
           <p className="meta">{entry.locationText}</p>
           <JobFacts job={entry} homeState={homeState} />
+          <WhyList reasons={reasons} />
           <div className="posting mt-4">
             <p>{entry.description ? <Highlight text={entry.description} /> : "No description in this posting."}</p>
           </div>
@@ -39,11 +43,12 @@ const EntryBody = ({ entry, homeState }: EntryBodyProps) => {
 
 type DetailPaneProps = {
   entry?: Entry;
+  reasons?: Reason[];
   openId?: string;
   homeState?: string;
 };
 
-export const DetailPane = ({ entry, openId, homeState }: DetailPaneProps) => {
+export const DetailPane = ({ entry, reasons = [], openId, homeState }: DetailPaneProps) => {
   if (!openId) {
     return (
       <div className="pane-body">
@@ -65,7 +70,7 @@ export const DetailPane = ({ entry, openId, homeState }: DetailPaneProps) => {
         <span aria-hidden="true">✕</span> Close
       </Link>
       <h2 className="detail-title">{entry.kind === "job" ? entry.title : entry.name}</h2>
-      <EntryBody entry={entry} homeState={homeState} />
+      <EntryBody entry={entry} reasons={reasons} homeState={homeState} />
     </div>
   );
 };

@@ -4,6 +4,10 @@
   .card {
     @apply relative block border-b border-l-4 border-line border-l-transparent p-4 hover:bg-selected aria-[current=true]:border-l-primary aria-[current=true]:bg-selected;
   }
+  /* Title on the left, fit score on the right. */
+  .card-head {
+    @apply flex items-start justify-between gap-3;
+  }
   .card-title {
     @apply text-lg leading-snug font-bold text-ink;
   }
@@ -24,7 +28,7 @@
     @apply text-sm text-ink-muted;
   }
   .badge {
-    @apply inline-flex items-center rounded-sm bg-selected px-2 text-xs font-medium text-ink;
+    @apply inline-flex shrink-0 items-center rounded-sm bg-selected px-2 text-xs font-medium whitespace-nowrap text-ink;
   }
 
   /* Pass / fail / unknown. data-result takes the Result type, and the markup adds ✓ ✗ ? plus words. */
@@ -47,6 +51,10 @@
   }
   .facts dt {
     @apply font-semibold text-ink-muted;
+  }
+
+  .section-title {
+    @apply text-base font-bold text-ink;
   }
 
   /* "Why it ranked here": a list of rows, each a reason and its weight. */
