@@ -65,6 +65,9 @@ const floridaCases: GateCase[] = [
     posting: { description: "We work in teams and value US-style feedback." },
     expected: "unknown",
   },
+  { name: "Remote, CA (Remote is not a city)",
+    posting: { locationText: "Remote, CA" },
+    expected: "unknown"}
 ];
 
 test.each(floridaCases)("home state FL: $name", ({ posting, expected }) => {

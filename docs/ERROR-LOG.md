@@ -31,3 +31,13 @@ Problems I hit while building this app, what caused them, and how I fixed them. 
 **How I fixed it:** the details now show above the list (CSS `order`), with a real Close button. `<main>` got `flex-1`, and card links end in `#detail` so the page scrolls to the details.
 
 **Rule:** on a phone, never trap the user in a view. Keep a visible way out, and check where the scroll lands after a navigation.
+
+## 4. "Remote, CA" was read as a city in California (2026-12-17)
+
+**What I saw:** a job with location "Remote, CA" failed for my home state (Florida) as "remote limited to CA, not FL". "CA" alone can mean Canada, so it should have come back unknown.
+
+**Why it happened:** `findStates` in `src/lib/matching/usGate.ts` only trusts an ambiguous code like CA after a city ("Fresno, CA"). The guard meant to block "Remote" was a lookbehind, `(?<!remote)`, which checks the text *before* the word. Nothing comes before "Remote", so the guard passed and the word "Remote" itself was taken as the city.
+
+**How I fixed it:** wrote a failing test first (`expected 'fail' to be 'unknown'`), then moved the guard after the word edge and turned it into a lookahead: `\b(?!(?:remote|Remote|REMOTE)\b)[A-Za-z]+`. The `\b` inside keeps real names like "Remoteville, CA" working. 43 tests green.
+
+**Rule:** a guard can read right and still check the wrong spot. Lookbehind = "not preceded by", lookahead = "not followed by". To check a word itself, stand at its edge and look ahead.

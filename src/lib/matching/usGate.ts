@@ -50,7 +50,8 @@ const findStates = (text: string): Set<string> => {
     const stateCode = stateMatch[0];
     if (!stateCodes.has(stateCode)) continue;
 
-    const isAfterCity = new RegExp(`(?<!(?:remote|Remote|REMOTE))\\b[A-Za-z]+, ${stateCode}\\b`).test(text);
+    // Look ahead, not behind: the word itself must not be "remote" ("Remote, CA" is not a city).
+    const isAfterCity = new RegExp(`\\b(?!(?:remote|Remote|REMOTE)\\b)[A-Za-z]+, ${stateCode}\\b`).test(text);
     if (ambiguousStateCodes.has(stateCode) && !isAfterCity) continue;
 
     foundStates.add(stateCode);
