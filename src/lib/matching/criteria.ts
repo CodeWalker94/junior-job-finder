@@ -1,5 +1,5 @@
 import { keywordTerms } from "@/lib/config/keywordTerms";
-import { weights, yearsLimits } from "@/lib/config/weights";
+import { jobScoreWeights, yearsLimits } from "@/lib/config/jobScoreWeights";
 import { highlightKeywords } from "@/lib/highlightKeywords";
 import { usGate } from "@/lib/matching/usGate";
 import { formatYears, parseYears } from "@/lib/matching/years";
@@ -65,16 +65,16 @@ export const buildCriteria = (homeState?: string): Criterion[] => [
     weight: 0,
     test: (entry) => (entry.kind === "job" ? usGate(entry, homeState) : notAJob),
   },
-  { name: "Junior title", mode: "suggestion", weight: weights.juniorTitle, test: (entry) => checkTitle(entry, juniorTitlePattern) },
-  { name: "Web title", mode: "suggestion", weight: weights.webTitle, test: (entry) => checkTitle(entry, webTitlePattern) },
-  { name: "Senior title", mode: "suggestion", weight: weights.seniorTitle, test: (entry) => checkTitle(entry, seniorTitlePattern) },
-  { name: "Few years", mode: "suggestion", weight: weights.fewYears, test: checkFewYears },
-  { name: "Many years", mode: "suggestion", weight: weights.manyYears, test: checkManyYears },
+  { name: "Junior title", mode: "suggestion", weight: jobScoreWeights.juniorTitle, test: (entry) => checkTitle(entry, juniorTitlePattern) },
+  { name: "Web title", mode: "suggestion", weight: jobScoreWeights.webTitle, test: (entry) => checkTitle(entry, webTitlePattern) },
+  { name: "Senior title", mode: "suggestion", weight: jobScoreWeights.seniorTitle, test: (entry) => checkTitle(entry, seniorTitlePattern) },
+  { name: "Few years", mode: "suggestion", weight: jobScoreWeights.fewYears, test: checkFewYears },
+  { name: "Many years", mode: "suggestion", weight: jobScoreWeights.manyYears, test: checkManyYears },
   ...keywordTerms.map(
     (term): Criterion => ({
       name: term,
       mode: "suggestion",
-      weight: weights.skill,
+      weight: jobScoreWeights.skill,
       test: (entry) => checkSkill(entry, term),
     }),
   ),

@@ -1,6 +1,6 @@
 // Points a signal adds to a job's score when it passes. Negative = a penalty.
 // Starting values from the first prototype run. Tune them against real postings, not by feel.
-export const weights = {
+export const jobScoreWeights = {
   juniorTitle: 4, // junior, entry level, associate, intern in the title
   webTitle: 3, // web, frontend, developer, Shopify... in the title
   seniorTitle: -4, // senior, lead, staff, principal, architect, manager in the title
