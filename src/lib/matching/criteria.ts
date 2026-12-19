@@ -5,9 +5,13 @@ import { usGate } from "@/lib/matching/usGate";
 import { formatYears, parseYears } from "@/lib/matching/years";
 import type { Criterion, Entry, GateResult } from "@/types/types";
 
-const juniorTitlePattern = /\b(junior|jr|entry[- ]level|associate|intern)\b/i;
-const webTitlePattern = /\b(web|website|front[- ]?end|developer|shopify|wordpress)\b/i;
-const seniorTitlePattern = /\b(senior|sr|lead|staff|principal|architect|manager)\b/i;
+// A level number counts only right after a role word: "Developer I", "Engineer 1", never "Tier 1".
+const juniorTitlePattern =
+  /\b(junior|jr|entry[- ]level|associate|intern(?:ship)?|new[- ]?grad|graduate|early[- ]career|apprentice(?:ship)?|trainee|(?:developer|engineer),? (?:I|1))\b/i;
+// No bare "engineer": backend and data jobs use it too.
+const webTitlePattern =
+  /\b(web|website|webmaster|front[- ]?end|developer|ui|shopify|wordpress|webflow|wix|squarespace|cms|design systems|product engineer)\b/i;
+const seniorTitlePattern = /\b(senior|sr|lead|staff|principal|architect|manager|head|director|vp|iii|iv)\b/i;
 
 // Companies have no title, years or location yet, so job checks give them nothing.
 const notAJob: GateResult = { result: "unknown", evidence: "only checked on jobs" };

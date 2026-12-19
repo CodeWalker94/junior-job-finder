@@ -47,6 +47,6 @@ test("every point comes with a reason that adds up to the score", () => {
 test("a tie goes to the newest posting", () => {
   const rankedIds = rankEntries(fixtureEntries, criteria).map((scored) => scored.entry.id);
 
-  // Contoso (posted Dec 13) and Initech (Dec 11) both score 14.
-  expect(rankedIds.indexOf("greenhouse:5550101")).toBeLessThan(rankedIds.indexOf("wwr:initech-shopify"));
+  // Northwind (posted Dec 14) and Contoso (Dec 13, "Web Developer I") both score 18.
+  expect(rankedIds.indexOf("ashby:northwind-frontend")).toBeLessThan(rankedIds.indexOf("greenhouse:5550101"));
 });
