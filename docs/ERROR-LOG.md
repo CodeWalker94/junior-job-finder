@@ -41,3 +41,13 @@ Problems I hit while building this app, what caused them, and how I fixed them. 
 **How I fixed it:** wrote a failing test first (`expected 'fail' to be 'unknown'`), then moved the guard after the word edge and turned it into a lookahead: `\b(?!(?:remote|Remote|REMOTE)\b)[A-Za-z]+`. The `\b` inside keeps real names like "Remoteville, CA" working. 43 tests green.
 
 **Rule:** a guard can read right and still check the wrong spot. Lookbehind = "not preceded by", lookahead = "not followed by". To check a word itself, stand at its edge and look ahead.
+
+## 5. The US gate trusted the header over the job description (2026-12-19)
+
+**What I saw:** I ran the gate on about 2,200 real postings. It removed 168 jobs as "remote limited to NY, not FL" because the header said "New York, NY (HQ) (Remote)". Several of them were US-wide remote. It also kept "Munich, DE" (read as Delaware), "Dublin, IE" and "Toronto, ON", and it would have removed a US-wide job because its privacy notice mentioned "residents of California".
+
+**Why it happened:** the gate read one state next to "remote" as a residency rule. From my own job search, that state is usually just the HQ: I was hired from Maryland on an "Arizona remote" posting. The real rule is a sentence like "must reside in" followed by states. The gate also had no idea that a code after a foreign city is a country or province.
+
+**How I fixed it:** wrote 14 failing tests from the real strings first. Then: a residency sentence with state names or codes decides first, one state in the header now gives "unknown, likely the HQ", a list of states still fails, and country or province codes after a city fail unless a US state is named too. Dropped "residents of" because legal notices use it. On the same 2,200 postings: 168 jobs came back, 43 foreign jobs are now caught, and every new "fail" I checked was right. 79 tests green.
+
+**Rule:** test on real data, not only on examples I made up. Each new batch of real postings showed a case my samples never had, and a loose phrase ("residents of") matches boilerplate as easily as rules.

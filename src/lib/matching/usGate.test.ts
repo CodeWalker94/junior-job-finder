@@ -74,6 +74,48 @@ test.each(floridaCases)("home state FL: $name", ({ posting, expected }) => {
   expect(usGate(makeJob(posting), "FL").result).toBe(expected);
 });
 
+// Cases from real postings (2026-12-18/19 tests on 2,200 jobs).
+const realPostingCases: GateCase[] = [
+  // A single state in the header is usually the HQ, not a rule (hired from MD on an "Arizona remote" posting).
+  { name: "Remote, AZ with a silent description", posting: { locationText: "Remote, AZ" }, expected: "unknown" },
+  { name: "New York, NY (HQ) (Remote)", posting: { locationText: "New York, NY (HQ) (Remote)" }, expected: "unknown" },
+  {
+    name: "header AZ, description says must reside in Arizona",
+    posting: { locationText: "Remote, AZ", description: "You must reside in Arizona to be considered." },
+    expected: "fail",
+  },
+  {
+    name: "description lists Florida by name",
+    posting: { locationText: "Remote", description: "Fully remote, but you must live in Texas, Florida or Georgia for payroll reasons." },
+    expected: "pass",
+  },
+  {
+    name: "description lists other states only",
+    posting: { locationText: "Remote", description: "Candidates must be located in one of the following states: TX, GA, NC." },
+    expected: "fail",
+  },
+  // A city with a country or province code is abroad, even when the code is also a US state.
+  { name: "Munich, DE is Germany, not Delaware", posting: { locationText: "Munich, DE" }, expected: "fail" },
+  { name: "Wilmington, DE is still Delaware", posting: { locationText: "Wilmington, DE" }, expected: "pass" },
+  { name: "Dublin, IE", posting: { locationText: "Dublin, IE" }, expected: "fail" },
+  { name: "Toronto, ON", posting: { locationText: "Toronto, ON" }, expected: "fail" },
+  { name: "Sydney, AU", posting: { locationText: "Sydney, AU" }, expected: "fail" },
+  { name: "Paris, TX is in the US", posting: { locationText: "Paris, TX" }, expected: "pass" },
+  { name: "Shenzhen, China", posting: { locationText: "Shenzhen Shi, Guangdong, China" }, expected: "fail" },
+  // Offices in two countries, one of them in Florida.
+  { name: "Miami, FL; Toronto, ON", posting: { locationText: "Miami, FL; Toronto, ON" }, expected: "pass" },
+  // Privacy-law boilerplate is not a residency rule.
+  {
+    name: "California privacy notice",
+    posting: { locationText: "Remote (US)", description: "Notice to residents of California: we collect personal information." },
+    expected: "pass",
+  },
+];
+
+test.each(realPostingCases)("home state FL, real posting: $name", ({ posting, expected }) => {
+  expect(usGate(makeJob(posting), "FL").result).toBe(expected);
+});
+
 test("no home state: remote limited to named states is unknown, not fail", () => {
   expect(usGate(makeJob({ locationText: "Remote - TX, NY, WA" }))).toEqual({
     result: "unknown",
@@ -87,6 +129,6 @@ test("state-limited remote passes for a listed state and fails for another", () 
   expect(usGate(stateLimitedJob, "FL").result).toBe("pass");
   expect(usGate(stateLimitedJob, "CA")).toEqual({
     result: "fail",
-    evidence: "remote limited to TX, FL, GA, not CA",
+    evidence: "must live in TX, FL, GA, not CA",
   });
 });
